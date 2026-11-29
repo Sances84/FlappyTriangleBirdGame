@@ -3,6 +3,8 @@ After a month of development, i decided to upload my personal game project calle
 
 It is a clone to the famous 2014 game Flappy Bird.
 
+Also this repository is mirrored to [codeberg repository](https://codeberg.org/Sances84/FlappyTriangleBirdGame), which can be readable to users who migrated to Codeberg, but this repository should be still maintained and changed under GitHub platform.
+
 **Disclaimer: Source code of this game is AI generated unless otherwise specified with commentary inside game code.**
 
 Also, it is GPL3 licensed so as of upload. Free to use under some conditions written in this license.
@@ -25,4 +27,5 @@ As of 26 October, 2026, i decided to give access to reuse it under credit, play,
 # FOSS software used
 
 - SDL 3.4.18.0
-- SDL_ttf
+- SDL_ttf 3.2.2.0
+Note: all DLL files on this repository are have stripped stuff for optimization leaving original functionality, but impossible to debug the game's running SDL. Please download original DLL instead under these versions, if you want to debugging more onto the game's SDL.
