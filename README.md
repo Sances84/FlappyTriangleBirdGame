@@ -28,4 +28,5 @@ As of 26 October, 2026, i decided to give access to reuse it under credit, play,
 
 - SDL 3.4.18.0
 - SDL_ttf 3.2.2.0
+
 Note: all DLL files on this repository are have stripped stuff for optimization leaving original functionality, but impossible to debug the game's running SDL. Please download original DLL instead under these versions, if you want to debugging more onto the game's SDL.
