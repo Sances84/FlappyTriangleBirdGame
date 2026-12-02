@@ -321,15 +321,15 @@ int main(int argc, char *argv[])
 			float size = 32.0f;
 			for (float i = 0;i < 20; i++)
 			{
-				glColor4f  (1.0f,1.0f,0.9f,0.7f - colorshifter); glVertex2f (0.0f + (i / size) + offset2, 0.3f + offset + (sinf(i / 2.0f) / 83));
+				glColor4f  (1.0f,1.0f,0.9f,0.7f - colorshifter); glVertex2f (0.0f + (i / size) + offset2, 0.3f + offset + (sinf(statics::uptime * 50 + (i / 2.0f)) / 83));
 			}
 			for (float i = 0;i < 20; i++)
 			{
-				glColor4f  (1.0f,1.0f,0.9f,0.7f - colorshifter); glVertex2f (0.0f + (20 / size) + (sinf(i / 2.0f) / 83) + offset2, 0.3f - (i / 40.8f) + offset);
+				glColor4f  (1.0f,1.0f,0.9f,0.7f - colorshifter); glVertex2f (0.0f + (20 / size) + (sinf(sinf(statics::uptime * 50) + (i / 2.0f)) / 83) + offset2, 0.3f - (i / 40.8f) + offset);
 			}                                                                
 			for (float i = 0;i < 20; i++)                                    
 			{                                                                
-				glColor4f  (1.0f,1.0f,0.9f,0.7 - colorshifter); glVertex2f (0.0f + (20 / size) - (i / size) + offset2, 0.3f - (20 / 40.8f) + offset + (sinf(i / 2.0f) / 83));
+				glColor4f  (1.0f,1.0f,0.9f,0.7 - colorshifter); glVertex2f (0.0f + (20 / size) - (i / size) + offset2, 0.3f - (20 / 40.8f) + offset + (sinf(statics::uptime * 50 + (i / 2.0f)) / 83));
 			}
 			for (float i = 0;i < 20; i++)                                    
 			{                                                                
