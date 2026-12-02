@@ -291,7 +291,6 @@ int main(int argc, char *argv[])
     		float pipeBottom = statics::pipeDir ? pipeTop + 10.0f / 4.0f : pipeTop - 10.0f / 4.0f;
     		float pipeTopCol    = statics::pipeDir ? pipeTop + 10.0f / 4.0f : statics::pipe_pos_y / 4.0f;
     		float pipeBottomCol = statics::pipeDir ? -statics::pipe_pos_y / 4.0f : pipeTop - 10.0f / 4.0f;
-            /* OpenGL animation code goes here */
 
             glClearColor (0.0f, 0.1f, 0.8f, 0.0f);
             glClear (GL_COLOR_BUFFER_BIT);
@@ -301,41 +300,44 @@ int main(int argc, char *argv[])
             */
             glEnable(GL_BLEND);
             glPushMatrix ();
-            // glRotatef (statics::jumpProg * 20, 0.0f, 0.0f, 1.0f);
-    glBegin (GL_POLYGON);
-    for (int i = 0; i < 200; i++) { // sun rendering code snippet was came from "How to draw Circle in OpenGL | Computer... - Programming Life" from facebook page but was got suddenly removed a time ago. RIP but lol
-    	glColor3f (1.0f, 1.0f, 0.0f);
-        float p = 2 * 3.1416;
-        float r = 0.15;
-        float x = r * cos(p * i / 200);
-        float y = r * sin(p * i / 200);
-        glVertex2f(x - 0.6f, y + 0.7f);
-    }
-    glEnd ();
+    		glBegin (GL_POLYGON);
+    		/*
+	  		  	sun rendering code snippet was came from "How to draw Circle in OpenGL | Computer... - Programming Life"
+	  		  	from facebook page but was got suddenly removed a time ago. RIP but lol
+ 		  	*/
+    		for (int i = 0; i < 200; i++) {
+    		    glColor3f (1.0f, 1.0f, 0.0f);
+  	  			float p = 2 * 3.1416;
+        	  	float r = 0.15;
+        	  	float x = r * cos(p * i / 200);
+        	  	float y = r * sin(p * i / 200);
+        	  	glVertex2f(x - 0.6f, y + 0.7f);
+		    }
+		    glEnd ();
             if (!statics::noclouds)
             {
-		    glBegin (GL_POLYGON); // cloud rendering start
-			float offset = sinf(statics::uptime * 2) / 5 + 0.5f;
-			float offset2 = sinf(statics::uptime * 4) / 5 * 4;
-			float colorshifter = (sinf(statics::uptime * 8) * 0.6f) / 2;
-			float size = 32.0f;
-			for (float i = 0;i < 20; i++)
-			{
-				glColor4f  (1.0f,1.0f,0.9f,0.7f - colorshifter); glVertex2f (0.0f + (i / size) + offset2, 0.3f + offset + (sinf(statics::uptime * 50 + (i / 2.0f)) / 83));
-			}
-			for (float i = 0;i < 20; i++)
-			{
-				glColor4f  (1.0f,1.0f,0.9f,0.7f - colorshifter); glVertex2f (0.0f + (20 / size) + (sinf(sinf(statics::uptime * 50) + (i / 2.0f)) / 83) + offset2, 0.3f - (i / 40.8f) + offset);
-			}                                                                
-			for (float i = 0;i < 20; i++)                                    
-			{                                                                
-				glColor4f  (1.0f,1.0f,0.9f,0.7 - colorshifter); glVertex2f (0.0f + (20 / size) - (i / size) + offset2, 0.3f - (20 / 40.8f) + offset + (sinf(statics::uptime * 50 + (i / 2.0f)) / 83));
-			}
-			for (float i = 0;i < 20; i++)                                    
-			{                                                                
-				glColor4f  (1.0f,1.0f,0.9f,0.7f - colorshifter); glVertex2f (0.0f + offset2, 0.3f - (20 / 40.8f) + offset + (sinf(i / 2.0f) / 83));
-			}
-			glEnd (); // cloud rendering end
+		        glBegin (GL_POLYGON); // cloud rendering start
+	   		    float offset = sinf(statics::uptime * 2) / 5 + 0.5f;
+				float offset2 = sinf(statics::uptime * 4) / 5 * 4;
+				float colorshifter = (sinf(statics::uptime * 8) * 0.6f) / 2;
+				float size = 32.0f;
+				for (float i = 0;i < 20; i++)
+				{
+				 	glColor4f  (1.0f,1.0f,0.9f,0.7f - colorshifter); glVertex2f (0.0f + (i / size) + offset2, 0.3f + offset + (sinf(statics::uptime * 50 + (i / 2.0f)) / 83));
+				}
+				for (float i = 0;i < 20; i++)
+				{
+				 	glColor4f  (1.0f,1.0f,0.9f,0.7f - colorshifter); glVertex2f (0.0f + (20 / size) + (sinf(sinf(statics::uptime * 50) + (i / 2.0f)) / 83) + offset2, 0.3f - (i / 40.8f) + offset);
+				}
+				for (float i = 0;i < 20; i++)                                    
+				{                                                                
+					glColor4f  (1.0f,1.0f,0.9f,0.7 - colorshifter); glVertex2f (0.0f + (20 / size) - (i / size) + offset2, 0.3f - (20 / 40.8f) + offset + (sinf(statics::uptime * 50 + (i / 2.0f)) / 83));
+				}
+				for (float i = 0;i < 20; i++)                                    
+				{                                                                
+			 		glColor4f  (1.0f,1.0f,0.9f,0.7f - colorshifter); glVertex2f (0.0f + offset2, 0.3f - (20 / 40.8f) + offset + (sinf(i / 2.0f) / 83));
+				}
+				glEnd (); // cloud rendering end
 			}
             glBegin (GL_TRIANGLES); // player bird body rendering start
             glColor3f (0.8f, 0.9f, 0.0f);   glVertex2f (statics::pos_x + 0.0f / 4, statics::pos_y + 1.0f / 4);
@@ -390,76 +392,76 @@ int main(int argc, char *argv[])
             glPopMatrix ();
 
             theta += 1.0f;
-        if (!statics::mainmenu)
-		{
-			char text[32];
-			snprintf(text, sizeof text, "Score: %d", statics::score);
-			drawText(text, 24, -0.9f, 0.9f);
-			if (statics::debug)
+        	if (!statics::mainmenu)
 			{
-			   char text[48];
-			   snprintf(text, sizeof text, "pos_y: %f", static_cast<double>(statics::pos_y));
-			   drawText(text, 24, -0.9f, 0.8f);
-			}
-            if (!statics::gameover)
-            {
-            	statics::pos_y -= 0.01f;
-			}
-			else
-			{
-				statics::jumpProg = 0;
-				statics::pos_y -= 0.06f;
-				statics::gameoverProg += 0.05f;
-			}
-			if (statics::gameoverProg > 1)
-			{
-		 		restart();
-		 		continue;
-			}
-            statics::uptime = theta / 1000;
-            if (statics::jumpProg > 0)
-            {
-            	statics::jumpProg -= 0.05f;
-            	statics::pos_y += 0.04f;
-			}
-			statics::pipe_pos_x -= 0.01f + (0.01f * (statics::score / 8));
-			if (statics::pipe_pos_x < -1.4)
-			{
-				statics::pipe_pos_x = 1.1;
-				statics::score = statics::score + 1;
-				statics::pipe_pos_y = randomValue() - 1.0f * 4.0f + (randomValue() * 8.0f / 2.0f) + (0.04f * (statics::score / 2));
-				statics::pipeDir = randomBool();
-				if (statics::pipe_pos_y < 0.2f)
+   			    char text[32];
+			    snprintf(text, sizeof text, "Score: %d", statics::score);
+			    drawText(text, 24, -0.9f, 0.9f);
+			    if (statics::debug)
+			    {
+       			    char text[48];
+       				snprintf(text, sizeof text, "pos_y: %f", static_cast<double>(statics::pos_y));
+		         	drawText(text, 24, -0.9f, 0.8f);
+				}
+            	if (!statics::gameover)
+            	{
+            	   statics::pos_y -= 0.01f;
+				}
+				else
 				{
-					statics::pipe_pos_y = statics::pipe_pos_y + 0.29f;
+	 	 		 	statics::jumpProg = 0;
+			 		statics::pos_y -= 0.06f;
+				 	statics::gameoverProg += 0.05f;
 				}
-			}
-			if (statics::pos_y > 1)
-            {
-            	statics::pos_y = 1;
-            }
- 		    if (statics::pos_y < -1 && !statics::gameover)
-            {
-            	statics::gameover = true;
-            	statics::gameoverProg = 0.9f;
-            }
-            if (!statics::gameover)
-            { // colliders system implemented by GPT-6 Luna so i wanna to do own collision functions but isn't work for me
-    			if (birdRight > pipeLeft &&
-       		        birdLeft < pipeRight &&
-   			 		birdTop > pipeBottomCol &&
-   			        birdBottom < pipeTopCol)
-                {
-  		  		    statics::gameover = true;
+				if (statics::gameoverProg > 1)
+				{
+			 		restart();
+			 		continue;
 				}
-    			if (birdRight > pipeLeft2 &&
-       		        birdLeft < pipeRight2 &&
-   			        birdTop > pipeBottom2 &&
-   			        birdBottom < pipeTop2)
-                {
-  		  		    statics::gameover = true;
+	            statics::uptime = theta / 1000;
+	            if (statics::jumpProg > 0)
+	            {
+	            	statics::jumpProg -= 0.05f;
+	            	statics::pos_y += 0.04f;
 				}
-			}
+				statics::pipe_pos_x -= 0.01f + (0.01f * (statics::score / 8));
+				if (statics::pipe_pos_x < -1.4)
+				{
+					statics::pipe_pos_x = 1.1;
+					statics::score = statics::score + 1;
+					statics::pipe_pos_y = randomValue() - 1.0f * 4.0f + (randomValue() * 8.0f / 2.0f) + (0.04f * (statics::score / 2));
+					statics::pipeDir = randomBool();
+					if (statics::pipe_pos_y < 0.2f)
+					{
+						statics::pipe_pos_y = statics::pipe_pos_y + 0.29f;
+					}
+				}
+				if (statics::pos_y > 1)
+	            {
+	            	statics::pos_y = 1;
+	            }
+	 		    if (statics::pos_y < -1 && !statics::gameover)
+	            {
+	            	statics::gameover = true;
+	            	statics::gameoverProg = 0.9f;
+	            }
+	            if (!statics::gameover)
+	            { // colliders system implemented by GPT-6 Luna so i wanna to do own collision functions but isn't work for me
+	    			if (birdRight > pipeLeft &&
+	       		        birdLeft < pipeRight &&
+	   			 		birdTop > pipeBottomCol &&
+	   			        birdBottom < pipeTopCol)
+	                {
+	  		  		    statics::gameover = true;
+					}
+	    			if (birdRight > pipeLeft2 &&
+	       		        birdLeft < pipeRight2 &&
+	   			        birdTop > pipeBottom2 &&
+	   			        birdBottom < pipeTop2)
+	                {
+	  		  		    statics::gameover = true;
+					}
+				}
 		}
 		else
 		{
