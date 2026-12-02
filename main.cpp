@@ -24,6 +24,7 @@
  **************************/
 
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_mouse.h>
 #include <SDL3/SDL_opengl.h>
 #include <SDL3/SDL_stdinc.h>
 #include <SDL3_ttf/SDL_ttf.h>
@@ -394,6 +395,7 @@ int main(int argc, char *argv[])
             theta += 1.0f;
         	if (!statics::mainmenu)
 			{
+				SDL_HideCursor();
    			    char text[32];
 			    snprintf(text, sizeof text, "Score: %d", statics::score);
 			    drawText(text, 24, -0.9f, 0.9f);
@@ -465,6 +467,7 @@ int main(int argc, char *argv[])
 		}
 		else
 		{
+			SDL_ShowCursor();
 			drawText("Flappy Triangle Bird Game", 24, -0.9f, 0.9f);
 			drawText("PRESS UP TO START", 24, -0.9f, 0.7f);
 			drawText(statics::versionMetadata, 12, -0.9f, -0.9f);
