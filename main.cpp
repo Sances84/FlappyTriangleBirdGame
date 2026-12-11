@@ -31,16 +31,15 @@
 #include <math.h>
 #include <string>
 #include <stdio.h>
+#include "Math.h"
 
 class statics { // Thanks to the GeeksForGeeks to learned to make static variables infrastructure
 public:
     static int score;
-    static float pos_x;
-    static float pos_y;
+    static Vector2f birdPos;
     static float uptime;
     static float jumpProg;
-    static float pipe_pos_x;
-    static float pipe_pos_y;
+    static Vector2f pipePos;
     static bool pipeDir;
     static bool gameover;
     static float gameoverProg;
@@ -56,10 +55,8 @@ public:
         // Do nothing
     };
 };
-float statics::pos_x = 0;
-float statics::pos_y = 0;
-float statics::pipe_pos_x = 1;
-float statics::pipe_pos_y = 0.9f;
+Vector2f statics::birdPos = Vector2f();
+Vector2f statics::pipePos = Vector2f(1, 0.9f);
 int statics::score = 0;
 float statics::uptime = 0;
 float statics::jumpProg = 0;
@@ -86,10 +83,8 @@ bool randomBool() {
 }
 void restart()
 {
-    statics::pos_x = 0;
-	statics::pos_y = 0;
-	statics::pipe_pos_x = 1;
-	statics::pipe_pos_y = 0.9f;
+    statics::birdPos = Vector2f();
+	statics::pipePos = Vector2f(1, 0.9f);
 	statics::score = 0;
 	statics::uptime = 0;
 	statics::jumpProg = 0;
@@ -282,16 +277,16 @@ int main(int argc, char *argv[])
                 }
             }
         }
-         	float birdLeft   = statics::pos_x - (0.2175f / 1.4f);
-			float birdRight  = statics::pos_x + (0.2175f / 1.4f);
-   			float birdBottom = statics::pos_y - (0.125f / 1.3f);
-			float birdTop    = statics::pos_y + (0.25f / 1.3f);
-   	     	float pipeLeft   = statics::pipe_pos_x + 0.25f;
+         	float birdLeft   = statics::birdPos.x - (0.2175f / 1.4f);
+			float birdRight  = statics::birdPos.x + (0.2175f / 1.4f);
+   			float birdBottom = statics::birdPos.y - (0.125f / 1.3f);
+			float birdTop    = statics::birdPos.y + (0.25f / 1.3f);
+   	     	float pipeLeft   = statics::pipePos.x + 0.25f;
     		float pipeRight  = pipeLeft + 0.125f;
-    		float pipeTop    = statics::pipeDir ? -statics::pipe_pos_y / 4.0f : statics::pipe_pos_y / 4.0f;
+    		float pipeTop    = statics::pipeDir ? -statics::pipePos.y / 4.0f : statics::pipePos.y / 4.0f;
     		float pipeBottom = statics::pipeDir ? pipeTop + 10.0f / 4.0f : pipeTop - 10.0f / 4.0f;
-    		float pipeTopCol    = statics::pipeDir ? pipeTop + 10.0f / 4.0f : statics::pipe_pos_y / 4.0f;
-    		float pipeBottomCol = statics::pipeDir ? -statics::pipe_pos_y / 4.0f : pipeTop - 10.0f / 4.0f;
+    		float pipeTopCol    = statics::pipeDir ? pipeTop + 10.0f / 4.0f : statics::pipePos.y / 4.0f;
+    		float pipeBottomCol = statics::pipeDir ? -statics::pipePos.y / 4.0f : pipeTop - 10.0f / 4.0f;
 
             glClearColor (0.0f, 0.1f, 0.8f, 0.0f);
             glClear (GL_COLOR_BUFFER_BIT);
@@ -341,29 +336,29 @@ int main(int argc, char *argv[])
 				glEnd (); // cloud rendering end
 			}
             glBegin (GL_TRIANGLES); // player bird body rendering start
-            glColor3f (0.8f, 0.9f, 0.0f);   glVertex2f (statics::pos_x + 0.0f / 4, statics::pos_y + 1.0f / 4);
-            glColor3f (1.0f, 1.0f, 0.0f);   glVertex2f (statics::pos_x + 0.87f / 4, statics::pos_y + -0.5f / 4);
-            glColor3f (0.8f, 0.7f, 0.0f);   glVertex2f (statics::pos_x + -0.87f / 4, statics::pos_y + -0.5f / 4);
+            glColor3f (0.8f, 0.9f, 0.0f);   glVertex2f (statics::birdPos.x + 0.0f / 4, statics::birdPos.y + 1.0f / 4);
+            glColor3f (1.0f, 1.0f, 0.0f);   glVertex2f (statics::birdPos.x + 0.87f / 4, statics::birdPos.y + -0.5f / 4);
+            glColor3f (0.8f, 0.7f, 0.0f);   glVertex2f (statics::birdPos.x + -0.87f / 4, statics::birdPos.y + -0.5f / 4);
             glEnd (); // player bird body rendering start
 			glBegin (GL_TRIANGLES); // player bird eye rendering start
-            glColor3f (1.0f, 1.0f, 1.0f);   glVertex2f (statics::pos_x + (0.0f + 0.1f) / 4, statics::pos_y + 0.7f / 4);
-            glColor3f (1.0f, 1.0f, 1.0f);   glVertex2f (statics::pos_x + (0.27f + 0.1f) / 4, statics::pos_y + 0.25f / 4);
-            glColor3f (1.0f, 1.0f, 1.0f);   glVertex2f (statics::pos_x + (-0.27f + 0.1f) / 4, statics::pos_y + 0.25f / 4);
+            glColor3f (1.0f, 1.0f, 1.0f);   glVertex2f (statics::birdPos.x + (0.0f + 0.1f) / 4, statics::birdPos.y + 0.7f / 4);
+            glColor3f (1.0f, 1.0f, 1.0f);   glVertex2f (statics::birdPos.x + (0.27f + 0.1f) / 4, statics::birdPos.y + 0.25f / 4);
+            glColor3f (1.0f, 1.0f, 1.0f);   glVertex2f (statics::birdPos.x + (-0.27f + 0.1f) / 4, statics::birdPos.y + 0.25f / 4);
             glEnd (); // player bird eye rendering end
 			glBegin (GL_TRIANGLES); // player bird eye pupil rendering start
-            glColor3f (0.0f, 0.0f, 0.0f);   glVertex2f (statics::pos_x + (0.0f + 0.1f) / 4, statics::pos_y + 0.6f / 4);
-            glColor3f (0.0f, 0.0f, 0.0f);   glVertex2f (statics::pos_x + (0.17f + 0.1f) / 4, statics::pos_y + 0.3f / 4);
-            glColor3f (0.0f, 0.0f, 0.0f);   glVertex2f (statics::pos_x + (-0.17f + 0.1f) / 4, statics::pos_y + 0.3f / 4);
+            glColor3f (0.0f, 0.0f, 0.0f);   glVertex2f (statics::birdPos.x + (0.0f + 0.1f) / 4, statics::birdPos.y + 0.6f / 4);
+            glColor3f (0.0f, 0.0f, 0.0f);   glVertex2f (statics::birdPos.x + (0.17f + 0.1f) / 4, statics::birdPos.y + 0.3f / 4);
+            glColor3f (0.0f, 0.0f, 0.0f);   glVertex2f (statics::birdPos.x + (-0.17f + 0.1f) / 4, statics::birdPos.y + 0.3f / 4);
             glEnd (); // player bird eye pupil rendering end
 			glBegin (GL_TRIANGLES); // player bird beak rendering start
-            glColor3f (1.0f, 0.5f, 0.0f);   glVertex2f (statics::pos_x + 0.5f / 4, statics::pos_y + 0.1f / 4);
-            glColor3f (1.0f, 0.5f, 0.0f);   glVertex2f (statics::pos_x + 0.19f / 4, statics::pos_y + 0.0f / 4);
-            glColor3f (1.0f, 0.5f, 0.0f);   glVertex2f (statics::pos_x + 0.19f / 4, statics::pos_y + 0.2f / 4);
+            glColor3f (1.0f, 0.5f, 0.0f);   glVertex2f (statics::birdPos.x + 0.5f / 4, statics::birdPos.y + 0.1f / 4);
+            glColor3f (1.0f, 0.5f, 0.0f);   glVertex2f (statics::birdPos.x + 0.19f / 4, statics::birdPos.y + 0.0f / 4);
+            glColor3f (1.0f, 0.5f, 0.0f);   glVertex2f (statics::birdPos.x + 0.19f / 4, statics::birdPos.y + 0.2f / 4);
             glEnd (); // player bird beak rendering end
    	        glBegin (GL_TRIANGLES); // player bird wing rendering start
-            glColor3f (0.9f, 1.0f, 0.0f);   glVertex2f (statics::pos_x - 0.1f / 4, statics::pos_y + (sinf(statics::uptime * 222) / 2) / 4);
-            glColor3f (1.0f, 0.9f, 0.0f);   glVertex2f (statics::pos_x + 0.33f / 4, statics::pos_y + -0.25f / 4);
-            glColor3f (1.0f, 0.8f, 0.0f);   glVertex2f (statics::pos_x + -0.33f / 4, statics::pos_y + -0.25f / 4);
+            glColor3f (0.9f, 1.0f, 0.0f);   glVertex2f (statics::birdPos.x - 0.1f / 4, statics::birdPos.y + (sinf(statics::uptime * 222) / 2) / 4);
+            glColor3f (1.0f, 0.9f, 0.0f);   glVertex2f (statics::birdPos.x + 0.33f / 4, statics::birdPos.y + -0.25f / 4);
+            glColor3f (1.0f, 0.8f, 0.0f);   glVertex2f (statics::birdPos.x + -0.33f / 4, statics::birdPos.y + -0.25f / 4);
             glEnd (); // player bird wing rendering end
             glBegin (GL_POLYGON); // pipe rendering start
             glColor3f  (0.0f,1.0f,0.0f); glVertex2f (pipeLeft,pipeTop);
@@ -371,9 +366,9 @@ int main(int argc, char *argv[])
             glColor3f  (0.0f,1.0f,0.0f); glVertex2f (pipeRight,pipeBottom);
             glColor3f  (0.0f,1.0f,0.0f); glVertex2f (pipeLeft,pipeBottom);
 			glEnd (); // pipe rendering end
-  			float pipeLeft2   = statics::pipe_pos_x - (0.125f / 3) + 0.25f; // coordinates to the pipe cap before rendering
+  			float pipeLeft2   = statics::pipePos.x - (0.125f / 3) + 0.25f; // coordinates to the pipe cap before rendering
     		float pipeRight2  = pipeLeft + ((0.125f / 3) * 4);
-    		float pipeTop2    = statics::pipeDir ? -statics::pipe_pos_y / 4.0f : statics::pipe_pos_y / 4.0f;
+    		float pipeTop2    = statics::pipeDir ? -statics::pipePos.y / 4.0f : statics::pipePos.y / 4.0f;
     		float pipeBottom2 = pipeTop - 0.5f / 4.0f;
 			glBegin (GL_POLYGON); // pipe cap rendering start
             glColor3f  (0.0f,0.6f,0.0f); glVertex2f (pipeLeft2,pipeTop2);
@@ -402,17 +397,17 @@ int main(int argc, char *argv[])
 			    if (statics::debug)
 			    {
        			    char text[48];
-       				snprintf(text, sizeof text, "pos_y: %f", static_cast<double>(statics::pos_y));
+       				snprintf(text, sizeof text, "birdPos.y: %f", statics::birdPos.y);
 		         	drawText(text, 24, -0.9f, 0.8f);
 				}
             	if (!statics::gameover)
             	{
-            	   statics::pos_y -= 0.01f;
+            	   statics::birdPos.y -= 0.01f;
 				}
 				else
 				{
 	 	 		 	statics::jumpProg = 0;
-			 		statics::pos_y -= 0.06f;
+			 		statics::birdPos.y -= 0.06f;
 				 	statics::gameoverProg += 0.05f;
 				}
 				if (statics::gameoverProg > 1)
@@ -424,25 +419,25 @@ int main(int argc, char *argv[])
 	            if (statics::jumpProg > 0)
 	            {
 	            	statics::jumpProg -= 0.05f;
-	            	statics::pos_y += 0.04f;
+	            	statics::birdPos.y += 0.04f;
 				}
-				statics::pipe_pos_x -= 0.01f + (0.01f * (statics::score / 8));
-				if (statics::pipe_pos_x < -1.4)
+				statics::pipePos.x -= 0.01f + (0.01f * (statics::score / 8));
+				if (statics::pipePos.x < -1.4)
 				{
-					statics::pipe_pos_x = 1.1;
+					statics::pipePos.x = 1.1;
 					statics::score = statics::score + 1;
-					statics::pipe_pos_y = randomValue() - 1.0f * 4.0f + (randomValue() * 8.0f / 2.0f) + (0.04f * (statics::score / 2));
+					statics::pipePos.y = randomValue() - 1.0f * 4.0f + (randomValue() * 8.0f / 2.0f) + (0.04f * (statics::score / 2));
 					statics::pipeDir = randomBool();
-					if (statics::pipe_pos_y < 0.2f)
+					if (statics::pipePos.y < 0.2f)
 					{
-						statics::pipe_pos_y = statics::pipe_pos_y + 0.29f;
+						statics::pipePos.y = statics::pipePos.y + 0.29f;
 					}
 				}
-				if (statics::pos_y > 1)
+				if (statics::birdPos.y > 1)
 	            {
-	            	statics::pos_y = 1;
+	            	statics::birdPos.y = 1;
 	            }
-	 		    if (statics::pos_y < -1 && !statics::gameover)
+	 		    if (statics::birdPos.y < -1 && !statics::gameover)
 	            {
 	            	statics::gameover = true;
 	            	statics::gameoverProg = 0.9f;

@@ -6,7 +6,7 @@ Ver=2
 ObjFiles=
 Includes=
 Libs=
-PrivateResource=
+PrivateResource=FlappyTriangleBirdGame_private.rc
 ResourceIncludes=
 MakeIncludes=
 Compiler=
@@ -28,8 +28,8 @@ Folders=
 IncludeVersionInfo=1
 SupportXPThemes=0
 CompilerSet=0
-CompilerSettings=000000d000000000000001000
-UnitCount=1
+CompilerSettings=000000d0g0000000000001000
+UnitCount=3
 
 [VersionInfo]
 Major=1
@@ -59,3 +59,24 @@ Link=1
 Priority=1000
 OverrideBuildCmd=0
 BuildCmd=
+
+[Unit2]
+FileName=Math.h
+CompileCpp=1
+Folder=
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit3]
+FileName=Math.cpp
+CompileCpp=1
+Folder=
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
