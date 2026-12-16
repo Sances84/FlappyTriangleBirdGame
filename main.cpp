@@ -50,7 +50,7 @@ public:
     static float resH;
     static float resTextW;
     static float resTextH;
-    static char* versionMetadata;
+    static char versionMetadata[];
     statics(){
         // Do nothing
     };
@@ -70,7 +70,7 @@ float statics::resW = 812;
 float statics::resH = 812;
 float statics::resTextW = statics::resW / 2.0f;
 float statics::resTextH = statics::resH / 2.0f;
-char* statics::versionMetadata = "1.0.2"; // Change this line with version counter forward to make a new version in contribution
+char statics::versionMetadata[] = "1.0.2"; // Change this line with version counter forward to make a new version in contribution
 bool collision(float dotX,float dotY, float zoneX1, float zoneX2, float zoneY1, float zoneY2)
 {
 	return dotX > zoneX1 && dotX < zoneX2 && dotY > zoneY1 && dotY < zoneY2;
