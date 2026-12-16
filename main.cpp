@@ -33,6 +33,12 @@
 #include <stdio.h>
 #include "Math.h"
 
+enum GameState{
+	MainMenu,
+	InGame,
+	GameOver
+};
+
 class statics { // Thanks to the GeeksForGeeks to learned to make static variables infrastructure
 public:
     static int score;
@@ -41,9 +47,8 @@ public:
     static float jumpProg;
     static Vector2f pipePos;
     static bool pipeDir;
-    static bool gameover;
     static float gameoverProg;
-    static bool mainmenu;
+    static GameState gameState;
     static bool debug;
     static bool noclouds;
     static float resW;
@@ -61,12 +66,11 @@ Vector2f statics::pipePos = Vector2f(1, 0.9f);
 int statics::score = 0;
 float statics::uptime = 0;
 float statics::jumpProg = 0;
-bool statics::gameover = false;
 float statics::gameoverProg = 0;
-bool statics::mainmenu = true;
 bool statics::debug = false;
 bool statics::noclouds = false;
 bool statics::pipeDir = false;
+GameState statics::gameState = MainMenu;
 float statics::resW = 812;
 float statics::resH = 812;
 float statics::resTextW = statics::resW / 2.0f;
@@ -90,9 +94,9 @@ void restart()
 	statics::score = 0;
 	statics::uptime = 0;
 	statics::jumpProg = 0;
-	statics::gameover = false;
 	statics::gameoverProg = 0;
 	statics::pipeDir = false;
+	statics::gameState = MainMenu;
 }
 void drawText(const char* text, int size, float x, float y)
 {
@@ -272,8 +276,11 @@ int main(int argc, char *argv[])
                 if (event.key.key == SDLK_ESCAPE) {
                     running = false;
                 } else if (event.key.key == SDLK_UP) {
-                    statics::mainmenu = false;
-                    if (statics::jumpProg < 0.01f && !statics::gameover) {
+                	if (statics::gameState == MainMenu)
+                	{
+                		statics::gameState = InGame;
+					}
+                    if (statics::jumpProg < 0.01f && statics::gameState != GameOver) {
                         statics::jumpProg = 1;
                     }
                 }
@@ -390,7 +397,7 @@ int main(int argc, char *argv[])
             glPopMatrix ();
 
             theta += 1.0f;
-        	if (!statics::mainmenu)
+        	if (statics::gameState != MainMenu)
 			{
 				SDL_HideCursor();
    			    char text[32];
@@ -402,7 +409,7 @@ int main(int argc, char *argv[])
        				snprintf(text, sizeof text, "birdPos.y: %f", statics::birdPos.y);
 		         	drawText(text, 24, -0.9f, 0.8f);
 				}
-            	if (!statics::gameover)
+            	if (statics::gameState != GameOver)
             	{
             	   statics::birdPos.y -= 0.01f;
 				}
@@ -439,26 +446,26 @@ int main(int argc, char *argv[])
 	            {
 	            	statics::birdPos.y = 1;
 	            }
-	 		    if (statics::birdPos.y < -1 && !statics::gameover)
+	 		    if (statics::birdPos.y < -1 && statics::gameState != GameOver)
 	            {
-	            	statics::gameover = true;
+	            	statics::gameState = GameOver;
 	            	statics::gameoverProg = 0.9f;
 	            }
-	            if (!statics::gameover)
+	            if (statics::gameState != GameOver)
 	            { // colliders system implemented by GPT-6 Luna so i wanna to do own collision functions but isn't work for me
 	    			if (birdRight > pipeLeft &&
 	       		        birdLeft < pipeRight &&
 	   			 		birdTop > pipeBottomCol &&
 	   			        birdBottom < pipeTopCol)
 	                {
-	  		  		    statics::gameover = true;
+	  		  		    statics::gameState = GameOver;
 					}
 	    			if (birdRight > pipeLeft2 &&
 	       		        birdLeft < pipeRight2 &&
 	   			        birdTop > pipeBottom2 &&
 	   			        birdBottom < pipeTop2)
 	                {
-	  		  		    statics::gameover = true;
+	  		  		    statics::gameState = GameOver;
 					}
 				}
 		}
