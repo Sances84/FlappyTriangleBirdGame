@@ -51,6 +51,7 @@ public:
     static float resTextW;
     static float resTextH;
     static char versionMetadata[];
+    static char gameName[];
     statics(){
         // Do nothing
     };
@@ -71,6 +72,7 @@ float statics::resH = 812;
 float statics::resTextW = statics::resW / 2.0f;
 float statics::resTextH = statics::resH / 2.0f;
 char statics::versionMetadata[] = "1.0.2"; // Change this line with version counter forward to make a new version in contribution
+char statics::gameName[] = "Flappy Triangle Bird Game";
 bool collision(float dotX,float dotY, float zoneX1, float zoneX2, float zoneY1, float zoneY2)
 {
 	return dotX > zoneX1 && dotX < zoneX2 && dotY > zoneY1 && dotY < zoneY2;
@@ -199,7 +201,7 @@ int main(int argc, char *argv[])
        {
         	const int sdlVersion = SDL_GetVersion();
 
-        	SDL_Log("Flappy Triangle Bird Game");
+        	SDL_Log(statics::gameName);
         	SDL_Log("Version %s", statics::versionMetadata);
         	SDL_Log("SDL Version: %d.%d.%d",
                 	SDL_VERSIONNUM_MAJOR(sdlVersion),
@@ -209,7 +211,7 @@ int main(int argc, char *argv[])
     	}
     	else if (arg == "-help")
     	{
-   	 	 	SDL_Log("Flappy Triangle Bird Game");
+   	 	 	SDL_Log(statics::gameName);
         	SDL_Log("Version %s", statics::versionMetadata);
         	SDL_Log("Every argument of this executable includes:");
         	SDL_Log(" -debug: Run a game with debug");
@@ -229,7 +231,7 @@ int main(int argc, char *argv[])
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 1);
 
     SDL_Window* window = SDL_CreateWindow(
-        "Flappy Triangle Bird Game",
+        statics::gameName,
         statics::resW, statics::resH,
         SDL_WINDOW_RESIZABLE | SDL_WINDOW_OPENGL
     );
@@ -463,7 +465,7 @@ int main(int argc, char *argv[])
 		else
 		{
 			SDL_ShowCursor();
-			drawText("Flappy Triangle Bird Game", 24, -0.9f, 0.9f);
+			drawText(statics::gameName, 24, -0.9f, 0.9f);
 			drawText("PRESS UP TO START", 24, -0.9f, 0.7f);
 			drawText(statics::versionMetadata, 12, -0.9f, -0.9f);
 		}
