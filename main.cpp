@@ -36,7 +36,8 @@
 enum GameState{
 	MainMenu,
 	InGame,
-	GameOver
+	GameOver,
+	MainMenuAfterGameOver
 };
 
 class statics { // Thanks to the GeeksForGeeks to learned to make static variables infrastructure
@@ -49,6 +50,7 @@ public:
     static bool pipeDir;
     static float gameoverProg;
     static GameState gameState;
+    static int highscore;
     static bool debug;
     static bool noclouds;
     static float resW;
@@ -64,6 +66,7 @@ public:
 Vector2f statics::birdPos = Vector2f();
 Vector2f statics::pipePos = Vector2f(1, 0.9f);
 int statics::score = 0;
+int statics::highscore = 0;
 float statics::uptime = 0;
 float statics::jumpProg = 0;
 float statics::gameoverProg = 0;
@@ -87,16 +90,27 @@ float randomValue() { // GPT-Luna 6 helped me too much to give the randomValue t
 bool randomBool() {
 	return randomValue() < 0.5f ? true : false;
 }
-void restart()
+void restart(bool onGameOver = false)
 {
     statics::birdPos = Vector2f();
 	statics::pipePos = Vector2f(1, 0.9f);
-	statics::score = 0;
 	statics::uptime = 0;
 	statics::jumpProg = 0;
 	statics::gameoverProg = 0;
 	statics::pipeDir = false;
-	statics::gameState = MainMenu;
+	if (onGameOver)
+	{
+		if (statics::score > statics::highscore)
+		{
+			statics::highscore = statics::score;
+		}
+		statics::gameState = MainMenuAfterGameOver;
+	}
+	else
+	{
+		statics::gameState = MainMenu;
+	}
+	statics::score = 0;
 }
 void drawText(const char* text, int size, float x, float y)
 {
@@ -276,7 +290,7 @@ int main(int argc, char *argv[])
                 if (event.key.key == SDLK_ESCAPE) {
                     running = false;
                 } else if (event.key.key == SDLK_UP) {
-                	if (statics::gameState == MainMenu)
+                	if (statics::gameState == MainMenu | statics::gameState == MainMenuAfterGameOver)
                 	{
                 		statics::gameState = InGame;
 					}
@@ -397,7 +411,7 @@ int main(int argc, char *argv[])
             glPopMatrix ();
 
             theta += 1.0f;
-        	if (statics::gameState != MainMenu)
+        	if (statics::gameState == InGame || statics::gameState == GameOver)
 			{
 				SDL_HideCursor();
    			    char text[32];
@@ -421,7 +435,7 @@ int main(int argc, char *argv[])
 				}
 				if (statics::gameoverProg > 1)
 				{
-			 		restart();
+			 		restart(true);
 			 		continue;
 				}
 	            statics::uptime = theta / 1000;
@@ -469,11 +483,21 @@ int main(int argc, char *argv[])
 					}
 				}
 		}
-		else
+		else if (statics::gameState == MainMenu)
 		{
 			SDL_ShowCursor();
 			drawText(statics::gameName, 24, -0.9f, 0.9f);
 			drawText("PRESS UP TO START", 24, -0.9f, 0.7f);
+			drawText(statics::versionMetadata, 12, -0.9f, -0.9f);
+		}
+		else if (statics::gameState == MainMenuAfterGameOver)
+		{
+			SDL_ShowCursor();
+			drawText("Game Over!", 24, -0.9f, 0.9f);
+   			char text[32];
+		    snprintf(text, sizeof text, "High Score Reached: %d", statics::highscore);
+		    drawText(text, 24, -0.9f, 0.7f);
+			drawText("PRESS UP TO RESTART", 24, -0.9f, 0.5f);
 			drawText(statics::versionMetadata, 12, -0.9f, -0.9f);
 		}
 
