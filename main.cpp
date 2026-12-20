@@ -78,7 +78,7 @@ float statics::resW = 812;
 float statics::resH = 812;
 float statics::resTextW = statics::resW / 2.0f;
 float statics::resTextH = statics::resH / 2.0f;
-char statics::versionMetadata[] = "1.0.2"; // Change this line with version counter forward to make a new version in contribution
+char statics::versionMetadata[] = "1.0.3"; // Change this line with version counter forward to make a new version in contribution
 char statics::gameName[] = "Flappy Triangle Bird Game";
 bool collision(float dotX,float dotY, float zoneX1, float zoneX2, float zoneY1, float zoneY2)
 {
