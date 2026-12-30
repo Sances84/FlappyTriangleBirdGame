@@ -5,7 +5,7 @@ It is a clone to the famous 2014 game Flappy Bird.
 
 Also this repository is mirrored to [codeberg repository](https://codeberg.org/Sances84/FlappyTriangleBirdGame), which can be readable to users who migrated to Codeberg, but this repository should be still maintained and changed under GitHub platform.
 
-**Disclaimer: Source code of this game is AI generated unless otherwise specified with commentary inside game code.**
+**Disclaimer: Source code of this game is AI-assisted unless otherwise specified with commentary inside game code.**
 
 Also, it is GPL3 licensed so as of upload. Free to use under some conditions written in this license.
 
@@ -30,3 +30,15 @@ As of 26 October, 2026, i decided to give access to reuse it under credit, play,
 - SDL_ttf 3.2.2.0
 
 Note: all DLL files on this repository are have stripped stuff for optimization leaving original functionality, but impossible to debug the game's running SDL. Please download original DLL instead under these versions, if you want to debugging more onto the game's SDL.
+
+# How to build this game in Linux
+
+As checked in Linux Mint, you are can build it easy as possible. The single Makefile is AI-assisted (by Gemini 3.5 Flash Lite model).
+
+You are should need an full toolkit like GCC, SDL3 libraries and etc. to build the game
+
+Guidance:
+
+ 1. Run `make` on terminal.
+ 2. And then click on executable in file explorer of linux mint which is called "FlappyTriangleBirdGame", or just type `./FlappyTriangleBirdGame` on terminal.
+ 3. Hooray! You have got linux build of this game. Now enjoy to play it in another operating system.
